@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Instrução 001/2021 - COI-PB</title>
+    <style>
+        :root { --primary: #2c3e50; --accent: #007bff; --success: #28a745; --bg: #f4f7f6; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg); margin: 0; padding: 20px; }
+        .header { text-align: center; margin-bottom: 20px; }
+        #main-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; max-width: 1200px; margin: 0 auto; }
+        .menu-btn { background: white; border: 2px solid var(--primary); padding: 20px; border-radius: 10px; cursor: pointer; font-weight: bold; color: var(--primary); box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; }
+        .menu-btn:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .form-page { display: none; width: 98%; max-width: 1400px; margin: 0 auto; gap: 20px; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .form-section { flex: 1.2; display: flex; flex-direction: column; max-height: 85vh; overflow-y: auto; padding-right: 15px; }
+        .report-section { flex: 1; display: flex; flex-direction: column; }
+        h2 { font-size: 1.1rem; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-top: 0; text-transform: uppercase; color: var(--primary); }
+        label { font-size: 0.75rem; font-weight: bold; margin-top: 10px; color: #444; }
+        input, select, textarea { padding: 8px; margin-top: 4px; border: 1px solid #ced4da; border-radius: 5px; font-size: 0.85rem; }
+        textarea { height: 60px; resize: none; }
+        .row { display: flex; gap: 10px; }
+        .row > div { flex: 1; display: flex; flex-direction: column; }
+        .report-area { flex: 1; background: #f8f9fa; border: 2px dashed #dee2e6; padding: 15px; border-radius: 8px; white-space: pre-wrap; font-family: 'Consolas', monospace; font-size: 0.85rem; color: #212529; min-height: 520px; }
+        .btn-group { display: flex; gap: 10px; margin-top: 20px; }
+        .copy-btn { background: var(--success); color: white; border: none; padding: 12px; border-radius: 5px; cursor: pointer; font-weight: bold; flex: 2; }
+        .back-btn { background: #6c757d; color: white; border: none; padding: 12px; border-radius: 5px; cursor: pointer; flex: 1; }
+        footer { text-align: center; margin-top: 20px; font-weight: bold; color: #6c757d; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Instrução 001/2021 - SGD</h1>
+    <p>Desenvolvido por Eduardo Ferreira Garcia - COI-PB</p>
+</div>
+
+<div id="main-menu">
+    <button class="menu-btn" onclick="openF('f1')">Desarme Alimentador / Religador</button>
+    <button class="menu-btn" onclick="openF('f2')">AMC Equipamento (Urgência)</button>
+    <button class="menu-btn" onclick="openF('f3')">Desarme Chave Derivação</button>
+    <button class="menu-btn" onclick="openF('f4')">Manobras de Trafo</button>
+    <button class="menu-btn" onclick="openF('f5')">Abertura Emergencial Trafo</button>
+    <button class="menu-btn" onclick="openF('f6')">Poste Danificado</button>
+    <button class="menu-btn" onclick="openF('f7')">Poste Abalroado</button>
+    <button class="menu-btn" onclick="openF('f8')">Trafo (Queimado/Avariado/Furtado)</button>
+</div>
+
+<!-- F1: DESARME -->
+<div id="f1" class="form-page">
+    <div class="form-section">
+        <h2>Desarme Alimentador / Religador</h2>
+        <div class="row"><div><label>Equipamento</label><select id="f1_1" onchange="up1()"><option>Desarme de Alimentador</option><option>Religador de Linha</option></select></div><div><label>Nº Equip.</label><input type="text" id="f1_2" oninput="up1()"></div></div>
+        <label>Login do Operador</label><input type="text" id="f1_3" oninput="up1()">
+        <div class="row"><div><label>Proteção Atuada</label><input type="text" id="f1_4" oninput="up1()"></div><div><label>Correntes</label><input type="text" id="f1_5" oninput="up1()"></div></div>
+        <div class="row"><div><label>Ciclo Completo</label><input type="text" id="f1_6" oninput="up1()"></div><div><label>Clientes Atingidos</label><input type="text" id="f1_7" oninput="up1()"></div></div>
+        <label>Equipes</label><input type="text" id="f1_8" oninput="up1()">
+        <label>Atuação Self Healing ou COD</label><input type="text" id="f1_9" oninput="up1()">
+        <div class="row"><div><label>Possui ID?</label><select id="f1_10" onchange="up1()"><option>Sim</option><option>Não</option></select></div><div><label>ID Usado?</label><select id="f1_11" onchange="up1()"><option>Sim</option><option>Não</option></select></div><div><label>ID OK?</label><select id="f1_12" onchange="up1()"><option>Sim</option><option>Não</option></select></div></div>
+        <div class="row"><div><label>Restabelecidos</label><input type="text" id="f1_13" oninput="up1()"></div><div><label>NIX Assertivo?</label><select id="f1_14" onchange="up1()"><option>Sim</option><option>Não</option></select></div></div>
+        <label>Descrição</label><textarea id="f1_15" oninput="up1()"></textarea>
+        <div class="btn-group"><button class="back-btn" onclick="home()">Menu</button><button class="copy-btn" onclick="cp('r1')">Copiar</button></div>
+    </div>
+    <div class="report-section"><div id="r1" class="report-area"></div></div>
+</div>
+
+<!-- F2: AMC -->
+<div id="f2" class="form-page">
+    <div class="form-section">
+        <h2>AMC Urgência</h2>
+        <div class="row"><div><label>Equipamento</label><input type="text" id="f2_1" oninput="up2()"></div><div><label>ID Defeito</label><input type="text" id="f2_2" oninput="up2()"></div></div>
+        <label>Motivo</label><input type="text" id="f2_3" oninput="up2()">
+        <div class="row"><div><label>Login Operador</label><input type="text" id="f2_4" oninput="up2()"></div><div><label>Clientes Atingidos</label><input type="text" id="f2_5" oninput="up2()"></div></div>
+        <label>Equipes</label><input type="text" id="f2_6" oninput="up2()">
+        <div class="row"><div><label>Cabo Partido/Fase</label><input type="text" id="f2_7" oninput="up2()"></div><div><label>Lado Fonte/Carga</label><input type="text" id="f2_8" oninput="up2()"></div></div>
+        <label>Tipo de Solo</label><input type="text" id="f2_9" oninput="up2()">
+        <div class="row"><div><label>Atuação Proteção?</label><input type="text" id="f2_10" oninput="up2()"></div><div><label>NIX Assertivo?</label><select id="f2_11" onchange="up2()"><option>Sim</option><option>Não</option></select></div></div>
+        <label>Descrição</label><textarea id="f2_12" oninput="up2()"></textarea>
+        <div class="btn-group"><button class="back-btn" onclick="home()">Menu</button><button class="copy-btn" onclick="cp('r2')">Copiar</button></div>
+    </div>
+    <div class="report-section"><div id="r2" class="report-area"></div></div>
+</div>
+
+<!-- F3: CHAVE DERIVAÇÃO -->
+<div id="f3" class="form-page">
+    <div class="form-section">
+        <h2>Chave Derivação</h2>
+        <div class="row"><div><label>Login</label><input type="text" id="f3_1" oninput="up3()"></div><div><label>Data/Hora</label><input type="text" id="f3_2" oninput="up3()"></div></div>
+        <label>Componente e fase(s)</label><input type="text" id="f3_3" oninput="up3()">
+        <div class="row"><div><label>ID Defeito</label><input type="text" id="f3_4" oninput="up3()"></div><div><label>Reincidente?</label><select id="f3_5" onchange="up3()"><option>não</option><option>sim</option></select></div></div>
+        <div class="row"><div><label>Elo Retirado</label><input type="text" id="f3_6" oninput="up3()"></div><div><label>Elo Instalado</label><input type="text" id="f3_7" oninput="up3()"></div></div>
+        <div class="row"><div><label>DITAIS?</label><select id="f3_8" onchange="up3()"><option>não</option><option>sim</option></select></div><div><label>Hora/Meio</label><input type="text" id="f3_9" oninput="up3()"></div></div>
+        <label>Descrição</label><textarea id="f3_10" oninput="up3()"></textarea>
+        <div class="btn-group"><button class="back-btn" onclick="home()">Menu</button><button class="copy-btn" onclick="cp('r3')">Copiar</button></div>
+    </div>
+    <div class="report-section"><div id="r3" class="report-area"></div></div>
+</div>
+
+<!-- F4: MANOBRAS TRAFO -->
+<div id="f4" class="form-page">
+    <div class="form-section">
+        <h2>Manobras Trafo</h2>
+        <div class="row"><div><label>Login</label><input type="text" id="f4_1" oninput="up4()"></div><div><label>Data/Hora</label><input type="text" id="f4_2" oninput="up4()"></div></div>
+        <label>Componente e fase(s)</label><input type="text" id="f4_3" oninput="up4()">
+        <div class="row"><div><label>ID Defeito</label><input type="text" id="f4_4" oninput="up4()"></div><div><label>Reincidente?</label><select id="f4_5" onchange="up4()"><option>não</option><option>sim</option></select></div></div>
+        <div class="row"><div><label>Elo Retirado</label><input type="text" id="f4_6" oninput="up4()"></div><div><label>Elo Instalado</label><input type="text" id="f4_7" oninput="up4()"></div></div>
+        <div class="row"><div><label>DITAIS?</label><select id="f4_8" onchange="up4()"><option>não</option><option>sim</option></select></div><div><label>Hora/Meio</label><input type="text" id="f4_9" oninput="up4()"></div></div>
+        <div class="row"><div><label>VAN</label><input type="text" id="f4_10" oninput="up4()"></div><div><label>VBN</label><input type="text" id="f4_11" oninput="up4()"></div><div><label>VCN</label><input type="text" id="f4_12" oninput="up4()"></div></div>
+        <div class="row"><div><label>IA</label><input type="text" id="f4_13" oninput="up4()"></div><div><label>IB</label><input type="text" id="f4_14" oninput="up4()"></div><div><label>IC</label><input type="text" id="f4_15" oninput="up4()"></div></div>
+        <label>Descrição</label><textarea id="f4_16" oninput="up4()"></textarea>
+        <div class="btn-group"><button class="back-btn" onclick="home()">Menu</button><button class="copy-btn" onclick="cp('r4')">Copiar</button></div>
+    </div>
+    <div class="report-section"><div id="r4" class="report-area"></div></div>
+</div>
+
+<!-- F5: ABERTURA EMERG -->
+<div id="f5" class="form-page">
+    <div class="form-section">
+        <h2>Abertura Emergencial</h2>
+        <label>Motivo</label><textarea id="f5_1" oninput="up5()"></textarea>
+        <div class="row"><div><label>Login/Data</label><input type="text" id="f5_2" oninput="up5()"></div><div><label>Responsável</label><input type="text" id="f5_3" oninput="up5()"></div></div>
+        <div class="row"><div><label>Telefone</label><input type="text" id="f5_4" oninput="up5()"></div><div><label>Fim Previsto</label><input type="text" id="f5_5" oninput="up5()"></div></div>
+        <div class="btn-group"><button class="back-btn" onclick="home()">Menu</button><button class="copy-btn" onclick="cp('r5')">Copiar</button></div>
+    </div>
+    <div class="report-section"><div id="r5" class="report-area"></div></div>
+</div>
+
+<!-- F6: POSTE DANIFICADO -->
+<div id="f6" class="form-page">
+    <div class="form-section">
+        <h2>Poste Danificado</h2>
+        <div class="row"><div><label>Login</label><input type="text" id="f6_1" oninput="up6()"></div><div><label>Nº SS</label><input type="text" id="f6_2" oninput="up6()"></div></div>
+        <div class="row"><div><label>ID Estrutura</label><input type="text" id="f6_3" oninput="up6()"></div><div><label>Proprietário</label><select id="f6_4" onchange="up6()"><option>Energisa</option><option>Particular</option></select></div></div>
+        <div class="row"><div><label>Tipo Poste</label><input type="text" id="f6_5" oninput="up6()"></div><div><label>Cabo/Vão</label><input type="text" id="f6_6" oninput="up6()"></div></div>
+        <div class="row"><div><label>Técnico/Hora</label><input type="text" id="f6_7" oninput="up6()"></div><div><label>Acesso?</label><select id="f6_8" onchange="up6()"><option>sim</option><option>não</option></select></div></div>
+        <div class="row"><div><label>Ref.</label><input type="text" id="f6_9" oninput="up6()"></div><div><label>Ramais</label><input type="text" id="f6_10" oninput="up6()"></div></div>
+        <div class="row"><div><label>CP-Rede?</label><select id="f6_11" onchange="up6()"><option>não</option><option>sim</option></select></div><div><label>Endereço</label><input type="text" id="f6_12" oninput="up6()"></div></div>
+        <div class="btn-group"><button class="back-btn" onclick="home()">Menu</button><button class="copy-btn" onclick="cp('r6')">Copiar</button></div>
+    </div>
+    <div class="report-section"><div id="r6" class="report-area"></div></div>
+</div>
+
+<!-- F7: POSTE ABALROADO -->
+<div id="f7" class="form-page">
+    <div class="form-section">
+        <h2>Poste Abalroado</h2>
+        <div class="row"><div><label>Login/Data</label><input type="text" id="f7_1" oninput="up7()"></div><div><label>Nº SS</label><input type="text" id="f7_2" oninput="up7()"></div></div>
+        <div class="row"><div><label>ID Estrutura</label><input type="text" id="f7_3" oninput="up7()"></div><div><label>Proprietário</label><select id="f7_4" onchange="up7()"><option>Energisa</option><option>Particular</option></select></div></div>
+        <div class="row"><div><label>Tipo Poste</label><input type="text" id="f7_5" oninput="up7()"></div><div><label>Técnico/Hora</label><input type="text" id="f7_6" oninput="up7()"></div></div>
+        <div class="row"><div><label>Placa</label><input type="text" id="f7_7" oninput="up7()"></div><div><label>Condutor</label><input type="text" id="f7_8" oninput="up7()"></div></div>
+        <div class="row"><div><label>Doc. Condutor</label><input type="text" id="f7_9" oninput="up7()"></div><div><label>Endereço</label><input type="text" id="f7_10" oninput="up7()"></div></div>
+        <div class="btn-group"><button class="back-btn" onclick="home()">Menu</button><button class="copy-btn" onclick="cp('r7')">Copiar</button></div>
+    </div>
+    <div class="report-section"><div id="r7" class="report-area"></div></div>
+</div>
+
+<!-- F8: TRAFO ANOMALIA -->
+<div id="f8" class="form-page">
+    <div class="form-section">
+        <h2>Trafo Anomalia</h2>
+        <div class="row"><div><label>Login</label><input type="text" id="f8_1" oninput="up8()"></div><div><label>Anomalia</label><select id="f8_2" onchange="up8()"><option>QUEIMADO</option><option>AVARIADO</option><option>FURTADO</option></select></div></div>
+        <div class="row"><div><label>Reincidente?</label><select id="f8_3" onchange="up8()"><option>não</option><option>sim</option></select></div><div><label>Nº SS</label><input type="text" id="f8_4" oninput="up8()"></div></div>
+        <div class="row"><div><label>Elo Retirado</label><input type="text" id="f8_5" oninput="up8()"></div><div><label>Elo Instalado</label><input type="text" id="f8_6" oninput="up8()"></div></div>
+        <div class="row"><div><label>Técnico/Hora</label><input type="text" id="f8_7" oninput="up8()"></div><div><label>Acesso?</label><select id="f8_8" onchange="up8()"><option>sim</option><option>não</option></select></div></div>
+        <label>Potência</label><input type="text" id="f8_9" oninput="up8()">
+        <div class="row"><div><label>VAN/IAN</label><input type="text" id="f8_10" oninput="up8()"></div><div><label>VBN/IBN</label><input type="text" id="f8_11" oninput="up8()"></div><div><label>VCN/ICN</label><input type="text" id="f8_12" oninput="up8()"></div></div>
+        <div class="btn-group"><button class="back-btn" onclick="home()">Menu</button><button class="copy-btn" onclick="cp('r8')">Copiar</button></div>
+    </div>
+    <div class="report-section"><div id="r8" class="report-area"></div></div>
+</div>
+
+<script>
+    const dt = () => { const n = new Date(); return `${String(n.getDate()).padStart(2,'0')}/${String(n.getMonth()+1).padStart(2,'0')} | ${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`; };
+    function openF(id) { document.getElementById('main-menu').style.display = 'none'; document.querySelectorAll('.form-page').forEach(p => p.style.display = 'none'); document.getElementById(id).style.display = 'flex'; if(['f3','f4','f5','f7'].includes(id)) document.getElementById(id+'_2').value = dt(); }
+    function home() { document.getElementById('main-menu').style.display = 'grid'; document.querySelectorAll('.form-page').forEach(p => p.style.display = 'none'); }
+    function cp(id) { navigator.clipboard.writeText(document.getElementById(id).innerText); alert("Copiado!"); }
+
+    function up1() {
+        const v = (i) => document.getElementById('f1_'+i).value;
+        document.getElementById('r1').innerText = `${v(1)}: ${v(2)};\nLogin do Operador: ${v(3)}; \nProteção Atuada: ${v(4)}; \nCorrentes: ${v(5)}; \nCiclo Completo: ${v(6)}; \nQuantidade de Clientes Atingidos: ${v(7)}; \nEquipes: ${v(8)}; \nHouve atuação de Self Healing ou COD: ${v(9)}; \nAlimentador possui Identificador de Falta? ${v(10)}; \nIdentificador de Falta foi utilizado? ${v(11)}; \nIdentificador de Falta operou corretamente? ${v(12)}; \nClientes restabelecidos até o momento: ${v(13)}; \nNIX assertivo: ${v(14)};\nDescrição da ocorrência:\n${v(15)}`;
+    }
+    function up2() {
+        const v = (i) => document.getElementById('f2_'+i).value;
+        document.getElementById('r2').innerText = `AMC de Equipamento em caráter de urgência:\nEquipamento: ${v(1)}; \nMotivo: ${v(3)}; \nID do defeito: ${v(2)}; \nLogin do Operador: ${v(4)}; \nQuantidade de Clientes Atingidos: ${v(5)}; \nEquipes: ${v(6)}; \nCabo partido/fase: ${v(7)}; \nLado fonte ou carga: ${v(8)}; \nTipo de solo onde o cabo caiu: ${v(9)}; \nHouve atuação de proteção?: ${v(10)}; \nNix Assertivo?: ${v(11)}; \nDescrição da ocorrência:\n${v(12)}`;
+    }
+    function up3() {
+        const v = (i) => document.getElementById('f3_'+i).value;
+        document.getElementById('r3').innerText = `${v(1)} | ${v(2)} - ; \nComponente e fase(s) atuada(s): ${v(3)}; \nID do defeito: ${v(4)}; \nEquipamento Reincidente: ${v(5)}; \nElo retirado: ${v(6)};         Elo instalado: ${v(7)};\nHouve necessidade de DITAIS? ${v(8)}; \nHora/Meio: ${v(9)};\nSolicitar o tempo de execução do serviço e atualizar na ocorrência!!!\nDescrição da ocorrência: \n${v(1)} | ${v(2)} - ${v(10)}`;
+    }
+    function up4() {
+        const v = (i) => document.getElementById('f4_'+i).value;
+        document.getElementById('r4').innerText = `${v(1)} | ${v(2)} - ; \nComponente e fase(s) atuada(s): ${v(3)}; \nID do defeito: ${v(4)}; \nEquipamento Reincidente: ${v(5)}; \nElo retirado: ${v(6)}; Elo instalado: ${v(7)};\nHouve necessidade de DITAIS? ${v(8)}; \nHora/Meio: ${v(9)};\nSolicitar o tempo de execução do serviço e atualizar na ocorrência!!!\nLeituras de tensão e corrente 5 min após o fechamento: \nVAN: ${v(10)} VBN: ${v(11)} VCN: ${v(12)} \nIA: ${v(13)} IB: ${v(14)} IC: ${v(15)}\nDescrição da ocorrência: \n${v(1)} | ${v(2)} - ${v(16)}`;
+    }
+    function up5() {
+        const v = (i) => document.getElementById('f5_'+i).value;
+        document.getElementById('r5').innerText = `Abertura Emergencial de Trafo;\nMotivo: ${v(1)}\nLogin | dia/mês | hh:mm - ${v(2)}; \nResponsável pelo serviço: ${v(3)}; \nTelefone de contato: ${v(4)};\nHora para o fim previsto: ${v(5)};`;
+    }
+    function up6() {
+        const v = (i) => document.getElementById('f6_'+i).value;
+        document.getElementById('r6').innerText = `Login do Operador: ${v(1)}; \nNº da SS: ${v(2)}; \nID da estrutura: ${v(3)}; \nProprietário do poste: ${v(4)}; \nTipo de Poste (ALTURA/ESFORÇO-ESTRUTURA): ${v(5)}; \nTipo de cabo e comprimento do(s) vão(s): ${v(6)}; \nTécnico acionado e hora do acionamento: ${v(7)}; \nAcesso para o caminhão: ${v(8)}; \nPonto de referência: ${v(9)}; \nQuantidade de ramais: ${v(10)}; \nPossui CP-Rede: ${v(11)}; \nEndereço do poste: ${v(12)};\nSolicitar tempo de execução! Enviar FOTO!`;
+    }
+    function up7() {
+        const v = (i) => document.getElementById('f7_'+i).value;
+        document.getElementById('r7').innerText = `${v(1)} - ; \nNº da SS: ${v(2)}; \nID da estrutura: ${v(3)}; \nProprietário do poste: ${v(4)}; \nTipo de poste: ${v(5)}; \nTécnico acionado: ${v(6)}; \nPlaca do veículo: ${v(7)}; \nNome do condutor: ${v(8)}; \nNº do doc: ${v(9)}; \nEndereço: ${v(10)};`;
+    }
+    function up8() {
+        const v = (i) => document.getElementById('f8_'+i).value;
+        document.getElementById('r8').innerText = `Login: ${v(1)}; \nComponente (ANOMALIA): ${v(2)}; \nEquipamento Reincidente: ${v(3)}; \nElo retirado: ${v(5)}; Elo instalado: ${v(6)}; Nº da SS: ${v(4)}; \nTécnico acionado e hora: ${v(7)}; \nAcesso caminhão: ${v(8)}; \nTipo e Potência: ${v(9)};\nLeituras: ${v(10)} / ${v(11)} / ${v(12)};`;
+    }
+</script>
+</body>
+</html>
